@@ -57,7 +57,16 @@
         <a href="index.html">Back to home</a>
         <h1>Developer Panel</h1>
       </header>
-      <section class="content dev-shell">
+      <section class="content">
+        <div class="editor-panel locked-panel" data-lock-panel>
+          <strong>Developer Panel Password</strong>
+          <p>Enter the password to edit the website pages.</p>
+          <input type="password" data-password-input placeholder="Password">
+          <button type="button" data-unlock>Unlock panel</button>
+          <p class="editor-status" data-lock-status></p>
+        </div>
+      </section>
+      <section class="content dev-shell" data-dev-shell hidden>
         <div class="editor-panel editor-intro">
           <div>
             <strong>All page editors</strong>

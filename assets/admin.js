@@ -1,4 +1,11 @@
-﻿const editorList = document.querySelector("[data-editor-list]");
+﻿const ADMIN_PASSWORD = "Mertsare01.";
+const AUTH_KEY = "bdUniverseAdminUnlocked";
+const lockPanel = document.querySelector("[data-lock-panel]");
+const passwordInput = document.querySelector("[data-password-input]");
+const unlockButton = document.querySelector("[data-unlock]");
+const lockStatus = document.querySelector("[data-lock-status]");
+const devShell = document.querySelector("[data-dev-shell]");
+const editorList = document.querySelector("[data-editor-list]");
 const statusLine = document.querySelector("[data-status]");
 const importInput = document.querySelector("[data-import]");
 
@@ -13,6 +20,25 @@ function setStatus(message) {
 function writeEdits(edits) {
   localStorage.setItem(BDTools.STORE_KEY, JSON.stringify(edits, null, 2));
 }
+
+function unlockPanel() {
+  sessionStorage.setItem(AUTH_KEY, "yes");
+  lockPanel.hidden = true;
+  devShell.hidden = false;
+  if (!editorList.children.length) buildAllEditors();
+}
+
+unlockButton.addEventListener("click", () => {
+  if (passwordInput.value === ADMIN_PASSWORD) {
+    unlockPanel();
+  } else {
+    lockStatus.textContent = "Wrong password.";
+  }
+});
+
+passwordInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") unlockButton.click();
+});
 
 function renderPreview(panel) {
   const title = panel.querySelector("[data-title-input]").value;
@@ -119,4 +145,6 @@ importInput.addEventListener("change", async () => {
   }
 });
 
-buildAllEditors();
+if (sessionStorage.getItem(AUTH_KEY) === "yes") {
+  unlockPanel();
+}
